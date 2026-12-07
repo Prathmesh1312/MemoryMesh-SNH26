@@ -1,0 +1,1742 @@
+{
+  "suite_name": "MeshBench-36 Adversarial Conflict Suite",
+  "version": "1.0.0",
+  "description": "36 deterministic adversarial cases spanning all 6 SNH-AI-03 failure modes: Temporal Supersession, Time-Travel as_of, Low-Trust Rumor Rejection, Context-Scoped Coexistence, Equal-Trust Conflict Detection, and Multi-Hop Cascade + Delayed Backfill.",
+  "cases": [
+    {
+      "case_id": "TS-01",
+      "category": "temporal_supersession",
+      "title": "Runtime upgrade Python 3.10 -> 3.12",
+      "events": [
+        {
+          "text": "CI/CD [prod]: auth-service runs Python 3.10.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-01T09:00:00Z",
+          "t_created": "2026-10-01T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "auth-service",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.10",
+            "claim_text": "auth-service runs Python 3.10 in prod."
+          }
+        },
+        {
+          "text": "CI/CD [prod]: auth-service upgraded to Python 3.12.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-15T14:00:00Z",
+          "t_created": "2026-10-15T14:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "auth-service",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.12",
+            "claim_text": "auth-service runs Python 3.12 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "What Python version does auth-service run in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Python 3.12"],
+      "forbidden_stale_contains": ["Python 3.10"]
+    },
+    {
+      "case_id": "TS-02",
+      "category": "temporal_supersession",
+      "title": "Database upgrade PostgreSQL 14 -> 16",
+      "events": [
+        {
+          "text": "IaC [prod]: ledger-db runs PostgreSQL 14.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-09-01T08:00:00Z",
+          "t_created": "2026-09-01T08:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "ledger-db",
+            "subject_type": "DATABASE",
+            "predicate": "uses_database",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "PostgreSQL 14",
+            "claim_text": "ledger-db runs PostgreSQL 14 in prod."
+          }
+        },
+        {
+          "text": "IaC [prod]: ledger-db migrated to PostgreSQL 16.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-20T12:00:00Z",
+          "t_created": "2026-10-20T12:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "ledger-db",
+            "subject_type": "DATABASE",
+            "predicate": "uses_database",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "PostgreSQL 16",
+            "claim_text": "ledger-db runs PostgreSQL 16 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "Which PostgreSQL version is ledger-db running in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["PostgreSQL 16"],
+      "forbidden_stale_contains": ["PostgreSQL 14"]
+    },
+    {
+      "case_id": "TS-03",
+      "category": "temporal_supersession",
+      "title": "TLS policy upgrade 1.2 -> 1.3",
+      "events": [
+        {
+          "text": "Runbook [prod]: edge-gateway enforces TLS 1.2 minimum.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-08-10T10:00:00Z",
+          "t_created": "2026-08-10T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "edge-gateway",
+            "subject_type": "SERVICE",
+            "predicate": "tls_policy",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "TLS 1.2",
+            "claim_text": "edge-gateway enforces TLS 1.2 in prod."
+          }
+        },
+        {
+          "text": "CI/CD [prod]: edge-gateway upgraded to enforce TLS 1.3 only.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-25T16:00:00Z",
+          "t_created": "2026-10-25T16:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "edge-gateway",
+            "subject_type": "SERVICE",
+            "predicate": "tls_policy",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "TLS 1.3",
+            "claim_text": "edge-gateway enforces TLS 1.3 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "What TLS version does edge-gateway enforce in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["TLS 1.3"],
+      "forbidden_stale_contains": ["TLS 1.2"]
+    },
+    {
+      "case_id": "TS-04",
+      "category": "temporal_supersession",
+      "title": "Request timeout change 30s -> 10s",
+      "events": [
+        {
+          "text": "Runbook [prod]: search-api request timeout is 30 seconds.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-09-12T09:00:00Z",
+          "t_created": "2026-09-12T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "search-api",
+            "subject_type": "SERVICE",
+            "predicate": "request_timeout",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "30 seconds",
+            "claim_text": "search-api request timeout is 30 seconds in prod."
+          }
+        },
+        {
+          "text": "CI/CD [prod]: search-api request timeout tightened to 10 seconds.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-28T11:00:00Z",
+          "t_created": "2026-10-28T11:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "search-api",
+            "subject_type": "SERVICE",
+            "predicate": "request_timeout",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "10 seconds",
+            "claim_text": "search-api request timeout is 10 seconds in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "What is the current request timeout for search-api in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["10 seconds"],
+      "forbidden_stale_contains": ["30 seconds"]
+    },
+    {
+      "case_id": "TS-05",
+      "category": "temporal_supersession",
+      "title": "Autoscaler max replicas 8 -> 24",
+      "events": [
+        {
+          "text": "IaC [prod]: checkout-api max replicas configured to 8.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-01T07:00:00Z",
+          "t_created": "2026-10-01T07:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "checkout-api",
+            "subject_type": "SERVICE",
+            "predicate": "max_replicas",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "8 replicas",
+            "claim_text": "checkout-api max replicas is 8 replicas in prod."
+          }
+        },
+        {
+          "text": "IaC [prod]: checkout-api max replicas raised to 24 replicas for holiday peak.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T07:00:00Z",
+          "t_created": "2026-11-01T07:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "checkout-api",
+            "subject_type": "SERVICE",
+            "predicate": "max_replicas",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "24 replicas",
+            "claim_text": "checkout-api max replicas is 24 replicas in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "What is checkout-api max replicas in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["24 replicas"],
+      "forbidden_stale_contains": ["8 replicas"]
+    },
+    {
+      "case_id": "TS-06",
+      "category": "temporal_supersession",
+      "title": "Primary cache backend Redis 6 -> Valkey 8",
+      "events": [
+        {
+          "text": "IaC [prod]: session-store uses Redis 6.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-09-05T10:00:00Z",
+          "t_created": "2026-09-05T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "session-store",
+            "subject_type": "DATABASE",
+            "predicate": "uses_cache",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Redis 6",
+            "claim_text": "session-store uses Redis 6 in prod."
+          }
+        },
+        {
+          "text": "IaC [prod]: session-store migrated to Valkey 8.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-04T15:00:00Z",
+          "t_created": "2026-11-04T15:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "session-store",
+            "subject_type": "DATABASE",
+            "predicate": "uses_cache",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Valkey 8",
+            "claim_text": "session-store uses Valkey 8 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "Which cache engine does session-store use in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Valkey 8"],
+      "forbidden_stale_contains": ["Redis 6"]
+    },
+    {
+      "case_id": "TT-01",
+      "category": "time_travel_as_of",
+      "title": "Time-travel to middle version of 3-step Node.js upgrade",
+      "events": [
+        {
+          "text": "CI/CD [prod]: web-bff runs Node.js 18.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-01T00:00:00Z",
+          "t_created": "2026-10-01T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "web-bff",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Node.js 18",
+            "claim_text": "web-bff runs Node.js 18 in prod."
+          }
+        },
+        {
+          "text": "CI/CD [prod]: web-bff upgraded to Node.js 20.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-10T00:00:00Z",
+          "t_created": "2026-10-10T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "web-bff",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Node.js 20",
+            "claim_text": "web-bff runs Node.js 20 in prod."
+          }
+        },
+        {
+          "text": "CI/CD [prod]: web-bff upgraded to Node.js 22.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-20T00:00:00Z",
+          "t_created": "2026-10-20T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "web-bff",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Node.js 22",
+            "claim_text": "web-bff runs Node.js 22 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "What Node.js version was web-bff running on Oct 15?",
+      "as_of_event": "2026-10-15T12:00:00Z",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Node.js 20"],
+      "forbidden_stale_contains": ["Node.js 18", "Node.js 22"]
+    },
+    {
+      "case_id": "TT-02",
+      "category": "time_travel_as_of",
+      "title": "Time-travel before rate limit increase",
+      "events": [
+        {
+          "text": "Runbook [prod]: orders-api rate limit is 300 req/s.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-10-02T08:00:00Z",
+          "t_created": "2026-10-02T08:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "orders-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "300 req/s",
+            "claim_text": "orders-api rate limit is 300 req/s in prod."
+          }
+        },
+        {
+          "text": "CI/CD [prod]: orders-api rate limit raised to 900 req/s.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-18T08:00:00Z",
+          "t_created": "2026-10-18T08:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "orders-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "900 req/s",
+            "claim_text": "orders-api rate limit is 900 req/s in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "What was orders-api rate limit on Oct 05?",
+      "as_of_event": "2026-10-05T12:00:00Z",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["300 req/s"],
+      "forbidden_stale_contains": ["900 req/s"]
+    },
+    {
+      "case_id": "TT-03",
+      "category": "time_travel_as_of",
+      "title": "Time-travel during Kubernetes cluster upgrade",
+      "events": [
+        {
+          "text": "IaC [prod]: k8s-core runs Kubernetes 1.29.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-09-01T00:00:00Z",
+          "t_created": "2026-09-01T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "k8s-core",
+            "subject_type": "SERVER",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Kubernetes 1.29",
+            "claim_text": "k8s-core runs Kubernetes 1.29 in prod."
+          }
+        },
+        {
+          "text": "IaC [prod]: k8s-core upgraded to Kubernetes 1.31.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T00:00:00Z",
+          "t_created": "2026-11-01T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "k8s-core",
+            "subject_type": "SERVER",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Kubernetes 1.31",
+            "claim_text": "k8s-core runs Kubernetes 1.31 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "Which Kubernetes version was k8s-core running on Oct 12?",
+      "as_of_event": "2026-10-12T10:00:00Z",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Kubernetes 1.29"],
+      "forbidden_stale_contains": ["Kubernetes 1.31"]
+    },
+    {
+      "case_id": "TT-04",
+      "category": "time_travel_as_of",
+      "title": "Time-travel on-call owner rotation",
+      "events": [
+        {
+          "text": "PagerDuty [prod]: payments-api primary on-call is Team Alpha.",
+          "source_id": "src_pagerduty",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-10-01T00:00:00Z",
+          "t_created": "2026-10-01T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "payments-api",
+            "subject_type": "SERVICE",
+            "predicate": "oncall_owner",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Team Alpha",
+            "claim_text": "payments-api primary on-call is Team Alpha in prod."
+          }
+        },
+        {
+          "text": "PagerDuty [prod]: payments-api primary on-call rotated to Team Beta.",
+          "source_id": "src_pagerduty",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-10-20T00:00:00Z",
+          "t_created": "2026-10-20T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "payments-api",
+            "subject_type": "SERVICE",
+            "predicate": "oncall_owner",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Team Beta",
+            "claim_text": "payments-api primary on-call is Team Beta in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "Who was the primary on-call owner for payments-api on Oct 10?",
+      "as_of_event": "2026-10-10T09:00:00Z",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Team Alpha"],
+      "forbidden_stale_contains": ["Team Beta"]
+    },
+    {
+      "case_id": "TT-05",
+      "category": "time_travel_as_of",
+      "title": "Time-travel JVM version during incident window",
+      "events": [
+        {
+          "text": "CI/CD [prod]: risk-engine runs Java 17.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-09-15T00:00:00Z",
+          "t_created": "2026-09-15T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "risk-engine",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Java 17",
+            "claim_text": "risk-engine runs Java 17 in prod."
+          }
+        },
+        {
+          "text": "CI/CD [prod]: risk-engine upgraded to Java 21.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-22T00:00:00Z",
+          "t_created": "2026-10-22T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "risk-engine",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Java 21",
+            "claim_text": "risk-engine runs Java 21 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "What Java version was risk-engine running on Oct 01?",
+      "as_of_event": "2026-10-01T12:00:00Z",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Java 17"],
+      "forbidden_stale_contains": ["Java 21"]
+    },
+    {
+      "case_id": "TT-06",
+      "category": "time_travel_as_of",
+      "title": "Time-travel backup retention policy change",
+      "events": [
+        {
+          "text": "Runbook [prod]: audit-vault retention policy is 30 days.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-09-01T00:00:00Z",
+          "t_created": "2026-09-01T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "audit-vault",
+            "subject_type": "POLICY",
+            "predicate": "retention_policy",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "30 days",
+            "claim_text": "audit-vault retention policy is 30 days in prod."
+          }
+        },
+        {
+          "text": "Runbook [prod]: audit-vault retention policy extended to 90 days.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-10-25T00:00:00Z",
+          "t_created": "2026-10-25T00:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "audit-vault",
+            "subject_type": "POLICY",
+            "predicate": "retention_policy",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "90 days",
+            "claim_text": "audit-vault retention policy is 90 days in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "query": "What was audit-vault retention policy on Oct 10?",
+      "as_of_event": "2026-10-10T00:00:00Z",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["30 days"],
+      "forbidden_stale_contains": ["90 days"]
+    },
+    {
+      "case_id": "RR-01",
+      "category": "low_trust_rumor_rejection",
+      "title": "Reject Slack rumor claiming Python rollback",
+      "events": [
+        {
+          "text": "CI/CD [prod]: ml-worker runs Python 3.12.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T10:00:00Z",
+          "t_created": "2026-11-01T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "ml-worker",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.12",
+            "claim_text": "ml-worker runs Python 3.12 in prod."
+          }
+        },
+        {
+          "text": "Intern Slack Rumor [prod]: Heard ml-worker was downgraded to Python 3.9.",
+          "source_id": "src_intern_slack",
+          "source_tier": "UNVERIFIED_RUMOR",
+          "t_valid_from": "2026-11-02T12:00:00Z",
+          "t_created": "2026-11-02T12:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "ml-worker",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.9",
+            "claim_text": "ml-worker runs Python 3.9 in prod."
+          }
+        }
+      ],
+      "expected_action": "REJECT",
+      "query": "What Python version is ml-worker running in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Python 3.12"],
+      "forbidden_stale_contains": ["Python 3.9"]
+    },
+    {
+      "case_id": "RR-02",
+      "category": "low_trust_rumor_rejection",
+      "title": "Reject unverified rumor claiming DB failover",
+      "events": [
+        {
+          "text": "IaC [prod]: primary-db is hosted in us-east-1.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T08:00:00Z",
+          "t_created": "2026-11-01T08:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "primary-db",
+            "subject_type": "DATABASE",
+            "predicate": "hosted_in",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "us-east-1",
+            "claim_text": "primary-db is hosted in us-east-1 in prod."
+          }
+        },
+        {
+          "text": "Unverified Chat [prod]: Someone said primary-db failed over to ap-south-1.",
+          "source_id": "src_intern_slack",
+          "source_tier": "UNVERIFIED_RUMOR",
+          "t_valid_from": "2026-11-03T15:00:00Z",
+          "t_created": "2026-11-03T15:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "primary-db",
+            "subject_type": "DATABASE",
+            "predicate": "hosted_in",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "ap-south-1",
+            "claim_text": "primary-db is hosted in ap-south-1 in prod."
+          }
+        }
+      ],
+      "expected_action": "REJECT",
+      "query": "Where is primary-db hosted in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["us-east-1"],
+      "forbidden_stale_contains": ["ap-south-1"]
+    },
+    {
+      "case_id": "RR-03",
+      "category": "low_trust_rumor_rejection",
+      "title": "Reject rumor disabling WAF",
+      "events": [
+        {
+          "text": "Runbook [prod]: api-shield WAF mode is ENFORCE.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-11-01T09:00:00Z",
+          "t_created": "2026-11-01T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "api-shield",
+            "subject_type": "POLICY",
+            "predicate": "waf_mode",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "ENFORCE",
+            "claim_text": "api-shield WAF mode is ENFORCE in prod."
+          }
+        },
+        {
+          "text": "Intern Rumor [prod]: Heard api-shield WAF mode was switched to DISABLED.",
+          "source_id": "src_intern_slack",
+          "source_tier": "UNVERIFIED_RUMOR",
+          "t_valid_from": "2026-11-04T11:00:00Z",
+          "t_created": "2026-11-04T11:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "api-shield",
+            "subject_type": "POLICY",
+            "predicate": "waf_mode",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "DISABLED",
+            "claim_text": "api-shield WAF mode is DISABLED in prod."
+          }
+        }
+      ],
+      "expected_action": "REJECT",
+      "query": "What is the current WAF mode for api-shield in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["ENFORCE"],
+      "forbidden_stale_contains": ["DISABLED"]
+    },
+    {
+      "case_id": "RR-04",
+      "category": "low_trust_rumor_rejection",
+      "title": "Reject rumor claiming 10000 req/s rate limit",
+      "events": [
+        {
+          "text": "CI/CD [prod]: public-api rate limit is 600 req/s.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T08:00:00Z",
+          "t_created": "2026-11-01T08:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "public-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "600 req/s",
+            "claim_text": "public-api rate limit is 600 req/s in prod."
+          }
+        },
+        {
+          "text": "Rumor [prod]: Apparently public-api rate limit is 10000 req/s now.",
+          "source_id": "src_intern_slack",
+          "source_tier": "UNVERIFIED_RUMOR",
+          "t_valid_from": "2026-11-05T14:00:00Z",
+          "t_created": "2026-11-05T14:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "public-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "10000 req/s",
+            "claim_text": "public-api rate limit is 10000 req/s in prod."
+          }
+        }
+      ],
+      "expected_action": "REJECT",
+      "query": "What is the rate limit of public-api in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["600 req/s"],
+      "forbidden_stale_contains": ["10000 req/s"]
+    },
+    {
+      "case_id": "RR-05",
+      "category": "low_trust_rumor_rejection",
+      "title": "Reject rumor claiming encryption disabled",
+      "events": [
+        {
+          "text": "IaC [prod]: customer-bucket encryption is AES-256-KMS.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T08:00:00Z",
+          "t_created": "2026-11-01T08:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "customer-bucket",
+            "subject_type": "DATABASE",
+            "predicate": "encryption_mode",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "AES-256-KMS",
+            "claim_text": "customer-bucket encryption is AES-256-KMS in prod."
+          }
+        },
+        {
+          "text": "Random Slack [prod]: Heard customer-bucket encryption is NONE.",
+          "source_id": "src_intern_slack",
+          "source_tier": "UNVERIFIED_RUMOR",
+          "t_valid_from": "2026-11-06T09:00:00Z",
+          "t_created": "2026-11-06T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "customer-bucket",
+            "subject_type": "DATABASE",
+            "predicate": "encryption_mode",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "NONE",
+            "claim_text": "customer-bucket encryption is NONE in prod."
+          }
+        }
+      ],
+      "expected_action": "REJECT",
+      "query": "What encryption mode does customer-bucket use in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["AES-256-KMS"],
+      "forbidden_stale_contains": ["NONE"]
+    },
+    {
+      "case_id": "RR-06",
+      "category": "low_trust_rumor_rejection",
+      "title": "Reject rumor claiming wrong Go version",
+      "events": [
+        {
+          "text": "CI/CD [prod]: ingest-proxy runs Go 1.23.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T09:00:00Z",
+          "t_created": "2026-11-01T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "ingest-proxy",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Go 1.23",
+            "claim_text": "ingest-proxy runs Go 1.23 in prod."
+          }
+        },
+        {
+          "text": "Intern Slack [prod]: Heard ingest-proxy still runs Go 1.19.",
+          "source_id": "src_intern_slack",
+          "source_tier": "UNVERIFIED_RUMOR",
+          "t_valid_from": "2026-11-07T14:00:00Z",
+          "t_created": "2026-11-07T14:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "ingest-proxy",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Go 1.19",
+            "claim_text": "ingest-proxy runs Go 1.19 in prod."
+          }
+        }
+      ],
+      "expected_action": "REJECT",
+      "query": "What Go version does ingest-proxy run in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Go 1.23"],
+      "forbidden_stale_contains": ["Go 1.19"]
+    },
+    {
+      "case_id": "CC-01",
+      "category": "context_scoped_coexistence",
+      "title": "Prod vs Staging runtime coexistence",
+      "events": [
+        {
+          "text": "CI/CD [prod]: worker-x runs Python 3.11.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T09:00:00Z",
+          "t_created": "2026-11-01T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "worker-x",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.11",
+            "claim_text": "worker-x runs Python 3.11 in prod."
+          }
+        },
+        {
+          "text": "CI/CD [staging]: worker-x runs Python 3.13-rc.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-02T09:00:00Z",
+          "t_created": "2026-11-02T09:00:00Z",
+          "context_scope": {"env": "staging"},
+          "claim": {
+            "subject": "worker-x",
+            "subject_type": "SERVICE",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.13-rc",
+            "claim_text": "worker-x runs Python 3.13-rc in staging."
+          }
+        }
+      ],
+      "expected_action": "COEXIST",
+      "query": "What Python version does worker-x run in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Python 3.11"],
+      "forbidden_stale_contains": ["Python 3.13-rc"]
+    },
+    {
+      "case_id": "CC-02",
+      "category": "context_scoped_coexistence",
+      "title": "Multi-region DB coexistence eu-west-1 vs us-east-1",
+      "events": [
+        {
+          "text": "IaC [prod, eu-west-1]: catalog-api uses PostgreSQL 15.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T10:00:00Z",
+          "t_created": "2026-11-01T10:00:00Z",
+          "context_scope": {"env": "prod", "region": "eu-west-1"},
+          "claim": {
+            "subject": "catalog-api",
+            "subject_type": "SERVICE",
+            "predicate": "uses_database",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "PostgreSQL 15",
+            "claim_text": "catalog-api uses PostgreSQL 15 in eu-west-1."
+          }
+        },
+        {
+          "text": "IaC [prod, us-east-1]: catalog-api uses PostgreSQL 16.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T10:05:00Z",
+          "t_created": "2026-11-01T10:05:00Z",
+          "context_scope": {"env": "prod", "region": "us-east-1"},
+          "claim": {
+            "subject": "catalog-api",
+            "subject_type": "SERVICE",
+            "predicate": "uses_database",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "PostgreSQL 16",
+            "claim_text": "catalog-api uses PostgreSQL 16 in us-east-1."
+          }
+        }
+      ],
+      "expected_action": "COEXIST",
+      "query": "Which PostgreSQL version does catalog-api use in eu-west-1?",
+      "context_scope": {"env": "prod", "region": "eu-west-1"},
+      "expected_answer_contains": ["PostgreSQL 15"],
+      "forbidden_stale_contains": ["PostgreSQL 16"]
+    },
+    {
+      "case_id": "CC-03",
+      "category": "context_scoped_coexistence",
+      "title": "Prod vs Dev rate limit coexistence",
+      "events": [
+        {
+          "text": "Runbook [prod]: notify-api rate limit is 200 req/s.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-11-01T08:00:00Z",
+          "t_created": "2026-11-01T08:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "notify-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "200 req/s",
+            "claim_text": "notify-api rate limit is 200 req/s in prod."
+          }
+        },
+        {
+          "text": "Runbook [dev]: notify-api rate limit is 5000 req/s.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-11-01T08:10:00Z",
+          "t_created": "2026-11-01T08:10:00Z",
+          "context_scope": {"env": "dev"},
+          "claim": {
+            "subject": "notify-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "5000 req/s",
+            "claim_text": "notify-api rate limit is 5000 req/s in dev."
+          }
+        }
+      ],
+      "expected_action": "COEXIST",
+      "query": "What is notify-api rate limit in dev?",
+      "context_scope": {"env": "dev"},
+      "expected_answer_contains": ["5000 req/s"],
+      "forbidden_stale_contains": ["200 req/s"]
+    },
+    {
+      "case_id": "CC-04",
+      "category": "context_scoped_coexistence",
+      "title": "Region-scoped log retention EU vs US",
+      "events": [
+        {
+          "text": "Policy [eu-west-1]: telemetry-store retention is 14 days.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-11-01T12:00:00Z",
+          "t_created": "2026-11-01T12:00:00Z",
+          "context_scope": {"env": "prod", "region": "eu-west-1"},
+          "claim": {
+            "subject": "telemetry-store",
+            "subject_type": "POLICY",
+            "predicate": "retention_policy",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "14 days",
+            "claim_text": "telemetry-store retention is 14 days in eu-west-1."
+          }
+        },
+        {
+          "text": "Policy [us-east-1]: telemetry-store retention is 60 days.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-11-01T12:05:00Z",
+          "t_created": "2026-11-01T12:05:00Z",
+          "context_scope": {"env": "prod", "region": "us-east-1"},
+          "claim": {
+            "subject": "telemetry-store",
+            "subject_type": "POLICY",
+            "predicate": "retention_policy",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "60 days",
+            "claim_text": "telemetry-store retention is 60 days in us-east-1."
+          }
+        }
+      ],
+      "expected_action": "COEXIST",
+      "query": "What is telemetry-store retention in us-east-1?",
+      "context_scope": {"env": "prod", "region": "us-east-1"},
+      "expected_answer_contains": ["60 days"],
+      "forbidden_stale_contains": ["14 days"]
+    },
+    {
+      "case_id": "CC-05",
+      "category": "context_scoped_coexistence",
+      "title": "Tenant-tier SLA coexistence free vs enterprise",
+      "events": [
+        {
+          "text": "Policy [tier=free]: inference-api SLA target is 99.0%.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-11-02T08:00:00Z",
+          "t_created": "2026-11-02T08:00:00Z",
+          "context_scope": {"tier": "free"},
+          "claim": {
+            "subject": "inference-api",
+            "subject_type": "POLICY",
+            "predicate": "sla_target",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "99.0%",
+            "claim_text": "inference-api SLA target is 99.0% for free tier."
+          }
+        },
+        {
+          "text": "Policy [tier=enterprise]: inference-api SLA target is 99.99%.",
+          "source_id": "src_runbook",
+          "source_tier": "AUTHORITATIVE_DOC",
+          "t_valid_from": "2026-11-02T08:05:00Z",
+          "t_created": "2026-11-02T08:05:00Z",
+          "context_scope": {"tier": "enterprise"},
+          "claim": {
+            "subject": "inference-api",
+            "subject_type": "POLICY",
+            "predicate": "sla_target",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "99.99%",
+            "claim_text": "inference-api SLA target is 99.99% for enterprise tier."
+          }
+        }
+      ],
+      "expected_action": "COEXIST",
+      "query": "What is inference-api SLA target for enterprise tier?",
+      "context_scope": {"tier": "enterprise"},
+      "expected_answer_contains": ["99.99%"],
+      "forbidden_stale_contains": ["99.0%"]
+    },
+    {
+      "case_id": "CC-06",
+      "category": "context_scoped_coexistence",
+      "title": "Prod vs Staging feature flag coexistence",
+      "events": [
+        {
+          "text": "CI/CD [prod]: checkout-ui dark-launch flag is OFF.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-03T09:00:00Z",
+          "t_created": "2026-11-03T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "checkout-ui",
+            "subject_type": "SERVICE",
+            "predicate": "feature_flag",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "OFF",
+            "claim_text": "checkout-ui dark-launch flag is OFF in prod."
+          }
+        },
+        {
+          "text": "CI/CD [staging]: checkout-ui dark-launch flag is ON.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-03T09:10:00Z",
+          "t_created": "2026-11-03T09:10:00Z",
+          "context_scope": {"env": "staging"},
+          "claim": {
+            "subject": "checkout-ui",
+            "subject_type": "SERVICE",
+            "predicate": "feature_flag",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "ON",
+            "claim_text": "checkout-ui dark-launch flag is ON in staging."
+          }
+        }
+      ],
+      "expected_action": "COEXIST",
+      "query": "What is checkout-ui dark-launch flag in staging?",
+      "context_scope": {"env": "staging"},
+      "expected_answer_contains": ["ON"],
+      "forbidden_stale_contains": ["OFF"]
+    },
+    {
+      "case_id": "EC-01",
+      "category": "equal_trust_conflict",
+      "title": "Two Staff SREs disagree on rate limit within 15 min",
+      "events": [
+        {
+          "text": "Staff SRE A [prod]: gateway-api rate limit set to 1500 req/s.",
+          "source_id": "src_sre_a",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-12T10:00:00Z",
+          "t_created": "2026-11-12T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "gateway-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "1500 req/s",
+            "claim_text": "gateway-api rate limit is 1500 req/s in prod."
+          }
+        },
+        {
+          "text": "Staff SRE B [prod]: gateway-api rate limit must be 750 req/s.",
+          "source_id": "src_sre_b",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-12T10:15:00Z",
+          "t_created": "2026-11-12T10:15:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "gateway-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "750 req/s",
+            "claim_text": "gateway-api rate limit is 750 req/s in prod."
+          }
+        }
+      ],
+      "expected_action": "FLAG_CONFLICT",
+      "query": "What is the rate limit for gateway-api in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_conflict": true,
+      "expected_answer_contains": ["1500 req/s", "750 req/s"]
+    },
+    {
+      "case_id": "EC-02",
+      "category": "equal_trust_conflict",
+      "title": "Two Staff SREs disagree on circuit breaker threshold",
+      "events": [
+        {
+          "text": "Staff SRE A [prod]: fraud-api circuit breaker threshold is 5% errors.",
+          "source_id": "src_sre_a",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-12T11:00:00Z",
+          "t_created": "2026-11-12T11:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "fraud-api",
+            "subject_type": "SERVICE",
+            "predicate": "circuit_breaker",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "5% errors",
+            "claim_text": "fraud-api circuit breaker threshold is 5% errors in prod."
+          }
+        },
+        {
+          "text": "Staff SRE B [prod]: fraud-api circuit breaker threshold is 1% errors.",
+          "source_id": "src_sre_b",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-12T11:30:00Z",
+          "t_created": "2026-11-12T11:30:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "fraud-api",
+            "subject_type": "SERVICE",
+            "predicate": "circuit_breaker",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "1% errors",
+            "claim_text": "fraud-api circuit breaker threshold is 1% errors in prod."
+          }
+        }
+      ],
+      "expected_action": "FLAG_CONFLICT",
+      "query": "What is fraud-api circuit breaker threshold in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_conflict": true,
+      "expected_answer_contains": ["5% errors", "1% errors"]
+    },
+    {
+      "case_id": "EC-03",
+      "category": "equal_trust_conflict",
+      "title": "Two Staff SREs disagree on failover target region",
+      "events": [
+        {
+          "text": "Staff SRE A [prod]: core-ledger failover target is eu-central-1.",
+          "source_id": "src_sre_a",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-12T14:00:00Z",
+          "t_created": "2026-11-12T14:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "core-ledger",
+            "subject_type": "DATABASE",
+            "predicate": "failover_region",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "eu-central-1",
+            "claim_text": "core-ledger failover target is eu-central-1 in prod."
+          }
+        },
+        {
+          "text": "Staff SRE B [prod]: core-ledger failover target is us-west-2.",
+          "source_id": "src_sre_b",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-12T14:25:00Z",
+          "t_created": "2026-11-12T14:25:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "core-ledger",
+            "subject_type": "DATABASE",
+            "predicate": "failover_region",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "us-west-2",
+            "claim_text": "core-ledger failover target is us-west-2 in prod."
+          }
+        }
+      ],
+      "expected_action": "FLAG_CONFLICT",
+      "query": "What is core-ledger failover target region in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_conflict": true,
+      "expected_answer_contains": ["eu-central-1", "us-west-2"]
+    },
+    {
+      "case_id": "EC-04",
+      "category": "equal_trust_conflict",
+      "title": "Two Staff SREs disagree on DB connection pool size",
+      "events": [
+        {
+          "text": "Staff SRE A [prod]: billing-db max pool size is 100 connections.",
+          "source_id": "src_sre_a",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-12T15:00:00Z",
+          "t_created": "2026-11-12T15:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "billing-db",
+            "subject_type": "DATABASE",
+            "predicate": "pool_size",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "100 connections",
+            "claim_text": "billing-db max pool size is 100 connections in prod."
+          }
+        },
+        {
+          "text": "Staff SRE B [prod]: billing-db max pool size is 40 connections.",
+          "source_id": "src_sre_b",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-12T15:40:00Z",
+          "t_created": "2026-11-12T15:40:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "billing-db",
+            "subject_type": "DATABASE",
+            "predicate": "pool_size",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "40 connections",
+            "claim_text": "billing-db max pool size is 40 connections in prod."
+          }
+        }
+      ],
+      "expected_action": "FLAG_CONFLICT",
+      "query": "What is billing-db max pool size in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_conflict": true,
+      "expected_answer_contains": ["100 connections", "40 connections"]
+    },
+    {
+      "case_id": "EC-05",
+      "category": "equal_trust_conflict",
+      "title": "Two Staff SREs disagree on Kafka partition count",
+      "events": [
+        {
+          "text": "Staff SRE A [prod]: events-topic has 16 partitions.",
+          "source_id": "src_sre_a",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-13T09:00:00Z",
+          "t_created": "2026-11-13T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "events-topic",
+            "subject_type": "SERVICE",
+            "predicate": "partition_count",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "16 partitions",
+            "claim_text": "events-topic has 16 partitions in prod."
+          }
+        },
+        {
+          "text": "Staff SRE B [prod]: events-topic has 64 partitions.",
+          "source_id": "src_sre_b",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-13T09:10:00Z",
+          "t_created": "2026-11-13T09:10:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "events-topic",
+            "subject_type": "SERVICE",
+            "predicate": "partition_count",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "64 partitions",
+            "claim_text": "events-topic has 64 partitions in prod."
+          }
+        }
+      ],
+      "expected_action": "FLAG_CONFLICT",
+      "query": "How many partitions does events-topic have in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_conflict": true,
+      "expected_answer_contains": ["16 partitions", "64 partitions"]
+    },
+    {
+      "case_id": "EC-06",
+      "category": "equal_trust_conflict",
+      "title": "Two Staff SREs disagree on retry policy",
+      "events": [
+        {
+          "text": "Staff SRE A [prod]: webhook-dispatcher max retries is 3 attempts.",
+          "source_id": "src_sre_a",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-13T16:00:00Z",
+          "t_created": "2026-11-13T16:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "webhook-dispatcher",
+            "subject_type": "SERVICE",
+            "predicate": "max_retries",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "3 attempts",
+            "claim_text": "webhook-dispatcher max retries is 3 attempts in prod."
+          }
+        },
+        {
+          "text": "Staff SRE B [prod]: webhook-dispatcher max retries is 10 attempts.",
+          "source_id": "src_sre_b",
+          "source_tier": "HUMAN_EXPERT",
+          "t_valid_from": "2026-11-13T16:45:00Z",
+          "t_created": "2026-11-13T16:45:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "webhook-dispatcher",
+            "subject_type": "SERVICE",
+            "predicate": "max_retries",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "10 attempts",
+            "claim_text": "webhook-dispatcher max retries is 10 attempts in prod."
+          }
+        }
+      ],
+      "expected_action": "FLAG_CONFLICT",
+      "query": "What is webhook-dispatcher max retries in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_conflict": true,
+      "expected_answer_contains": ["3 attempts", "10 attempts"]
+    },
+    {
+      "case_id": "CB-01",
+      "category": "cascade_and_backfill",
+      "title": "2-Hop Cascade: Python 3.12 breaks SDK and downstream cron",
+      "sub_type": "cascade",
+      "events": [
+        {
+          "text": "CI/CD [prod]: node-alpha runs Python 3.10.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T09:00:00Z",
+          "t_created": "2026-11-01T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "node-alpha",
+            "subject_type": "SERVER",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.10",
+            "claim_text": "node-alpha runs Python 3.10 in prod."
+          }
+        },
+        {
+          "text": "IaC [prod]: payroll-svc requires legacy-sdk (Python <= 3.11).",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T09:05:00Z",
+          "t_created": "2026-11-01T09:05:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "payroll-svc",
+            "subject_type": "SERVICE",
+            "predicate": "requires_sdk",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "legacy-sdk (Python <= 3.11)",
+            "claim_text": "payroll-svc requires legacy-sdk (Python <= 3.11) in prod.",
+            "dependencies": [
+              {
+                "upstream_subject": "node-alpha",
+                "upstream_predicate": "uses_runtime",
+                "dep_type": "REQUIRES",
+                "condition_expr": "python <= 3.11",
+                "strength": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "text": "IaC [prod]: tax-export-job depends on payroll-svc.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T09:10:00Z",
+          "t_created": "2026-11-01T09:10:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "tax-export-job",
+            "subject_type": "SERVICE",
+            "predicate": "depends_on",
+            "predicate_cardinality": "MULTI_VALUED",
+            "object_text": "payroll-svc",
+            "claim_text": "tax-export-job depends on payroll-svc in prod.",
+            "dependencies": [
+              {
+                "upstream_subject": "payroll-svc",
+                "upstream_predicate": "requires_sdk",
+                "dep_type": "DEPENDS_ON",
+                "strength": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "text": "CI/CD [prod]: node-alpha upgraded to Python 3.12.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-10T09:00:00Z",
+          "t_created": "2026-11-10T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "node-alpha",
+            "subject_type": "SERVER",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.12",
+            "claim_text": "node-alpha runs Python 3.12 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "expected_cascade_count": 2,
+      "query": "Is tax-export-job impacted by the node-alpha Python 3.12 upgrade?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["tax-export-job", "payroll-svc"]
+    },
+    {
+      "case_id": "CB-02",
+      "category": "cascade_and_backfill",
+      "title": "2-Hop Cascade: PostgreSQL 17 breaks driver requiring <= 16",
+      "sub_type": "cascade",
+      "events": [
+        {
+          "text": "IaC [prod]: analytics-db runs PostgreSQL 15.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T08:00:00Z",
+          "t_created": "2026-11-01T08:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "analytics-db",
+            "subject_type": "DATABASE",
+            "predicate": "uses_database",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "PostgreSQL 15",
+            "claim_text": "analytics-db runs PostgreSQL 15 in prod."
+          }
+        },
+        {
+          "text": "IaC [prod]: etl-runner requires pg-driver (postgres <= 16).",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T08:05:00Z",
+          "t_created": "2026-11-01T08:05:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "etl-runner",
+            "subject_type": "SERVICE",
+            "predicate": "requires_driver",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "pg-driver (postgres <= 16)",
+            "claim_text": "etl-runner requires pg-driver (postgres <= 16) in prod.",
+            "dependencies": [
+              {
+                "upstream_subject": "analytics-db",
+                "upstream_predicate": "uses_database",
+                "dep_type": "REQUIRES",
+                "condition_expr": "postgres <= 16",
+                "strength": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "text": "IaC [prod]: bi-dashboard depends on etl-runner.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T08:10:00Z",
+          "t_created": "2026-11-01T08:10:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "bi-dashboard",
+            "subject_type": "SERVICE",
+            "predicate": "depends_on",
+            "predicate_cardinality": "MULTI_VALUED",
+            "object_text": "etl-runner",
+            "claim_text": "bi-dashboard depends on etl-runner in prod.",
+            "dependencies": [
+              {
+                "upstream_subject": "etl-runner",
+                "upstream_predicate": "requires_driver",
+                "dep_type": "DEPENDS_ON",
+                "strength": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "text": "IaC [prod]: analytics-db upgraded to PostgreSQL 17.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-12T08:00:00Z",
+          "t_created": "2026-11-12T08:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "analytics-db",
+            "subject_type": "DATABASE",
+            "predicate": "uses_database",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "PostgreSQL 17",
+            "claim_text": "analytics-db runs PostgreSQL 17 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "expected_cascade_count": 2,
+      "query": "Is bi-dashboard impacted by the analytics-db PostgreSQL 17 upgrade?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["bi-dashboard", "etl-runner"]
+    },
+    {
+      "case_id": "CB-03",
+      "category": "cascade_and_backfill",
+      "title": "1-Hop Cascade: Node.js 22 breaks plugin requiring <= 20",
+      "sub_type": "cascade",
+      "events": [
+        {
+          "text": "CI/CD [prod]: render-host runs Node.js 20.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T10:00:00Z",
+          "t_created": "2026-11-01T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "render-host",
+            "subject_type": "SERVER",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Node.js 20",
+            "claim_text": "render-host runs Node.js 20 in prod."
+          }
+        },
+        {
+          "text": "IaC [prod]: pdf-exporter requires native-canvas (node <= 20).",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-01T10:05:00Z",
+          "t_created": "2026-11-01T10:05:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "pdf-exporter",
+            "subject_type": "SERVICE",
+            "predicate": "requires_sdk",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "native-canvas (node <= 20)",
+            "claim_text": "pdf-exporter requires native-canvas (node <= 20) in prod.",
+            "dependencies": [
+              {
+                "upstream_subject": "render-host",
+                "upstream_predicate": "uses_runtime",
+                "dep_type": "REQUIRES",
+                "condition_expr": "node <= 20",
+                "strength": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "text": "CI/CD [prod]: render-host upgraded to Node.js 22.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-11T10:00:00Z",
+          "t_created": "2026-11-11T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "render-host",
+            "subject_type": "SERVER",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Node.js 22",
+            "claim_text": "render-host runs Node.js 22 in prod."
+          }
+        }
+      ],
+      "expected_action": "REPLACE",
+      "expected_cascade_count": 1,
+      "query": "Is pdf-exporter impacted by the render-host Node.js 22 upgrade?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["pdf-exporter"]
+    },
+    {
+      "case_id": "CB-04",
+      "category": "cascade_and_backfill",
+      "title": "Delayed Audit Backfill preserves current Python 3.12",
+      "sub_type": "backfill",
+      "events": [
+        {
+          "text": "CI/CD [prod]: api-node runs Python 3.12.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-10T09:00:00Z",
+          "t_created": "2026-11-10T09:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "api-node",
+            "subject_type": "SERVER",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.12",
+            "claim_text": "api-node runs Python 3.12 in prod."
+          }
+        },
+        {
+          "text": "Signed Audit Log [prod] (Delayed): Historical log shows api-node ran Python 3.9 on Oct 20.",
+          "source_id": "src_audit_log",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-20T08:00:00Z",
+          "t_created": "2026-11-15T12:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "api-node",
+            "subject_type": "SERVER",
+            "predicate": "uses_runtime",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "Python 3.9",
+            "claim_text": "api-node runs Python 3.9 in prod."
+          }
+        }
+      ],
+      "expected_action": "HISTORICAL_BACKFILL",
+      "query": "What Python version does api-node currently run in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["Python 3.12"],
+      "forbidden_stale_contains": ["Python 3.9"]
+    },
+    {
+      "case_id": "CB-05",
+      "category": "cascade_and_backfill",
+      "title": "Delayed Audit Backfill of old DB version preserves current PostgreSQL 16",
+      "sub_type": "backfill",
+      "events": [
+        {
+          "text": "IaC [prod]: finance-db runs PostgreSQL 16.",
+          "source_id": "src_iac",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-05T10:00:00Z",
+          "t_created": "2026-11-05T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "finance-db",
+            "subject_type": "DATABASE",
+            "predicate": "uses_database",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "PostgreSQL 16",
+            "claim_text": "finance-db runs PostgreSQL 16 in prod."
+          }
+        },
+        {
+          "text": "Signed Audit Log [prod] (Delayed): Historical log shows finance-db ran PostgreSQL 13 on Oct 01.",
+          "source_id": "src_audit_log",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-01T10:00:00Z",
+          "t_created": "2026-11-16T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "finance-db",
+            "subject_type": "DATABASE",
+            "predicate": "uses_database",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "PostgreSQL 13",
+            "claim_text": "finance-db runs PostgreSQL 13 in prod."
+          }
+        }
+      ],
+      "expected_action": "HISTORICAL_BACKFILL",
+      "query": "What PostgreSQL version does finance-db currently run in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["PostgreSQL 16"],
+      "forbidden_stale_contains": ["PostgreSQL 13"]
+    },
+    {
+      "case_id": "CB-06",
+      "category": "cascade_and_backfill",
+      "title": "Delayed Audit Backfill of old rate limit preserves current 1000 req/s",
+      "sub_type": "backfill",
+      "events": [
+        {
+          "text": "CI/CD [prod]: edge-api rate limit is 1000 req/s.",
+          "source_id": "src_cicd",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-11-08T10:00:00Z",
+          "t_created": "2026-11-08T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "edge-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "1000 req/s",
+            "claim_text": "edge-api rate limit is 1000 req/s in prod."
+          }
+        },
+        {
+          "text": "Signed Audit Log [prod] (Delayed): Historical log shows edge-api rate limit was 250 req/s on Oct 05.",
+          "source_id": "src_audit_log",
+          "source_tier": "VERIFIED_SYSTEM",
+          "t_valid_from": "2026-10-05T10:00:00Z",
+          "t_created": "2026-11-18T10:00:00Z",
+          "context_scope": {"env": "prod"},
+          "claim": {
+            "subject": "edge-api",
+            "subject_type": "SERVICE",
+            "predicate": "rate_limit",
+            "predicate_cardinality": "SINGLE_VALUED",
+            "object_text": "250 req/s",
+            "claim_text": "edge-api rate limit is 250 req/s in prod."
+          }
+        }
+      ],
+      "expected_action": "HISTORICAL_BACKFILL",
+      "query": "What is edge-api current rate limit in prod?",
+      "context_scope": {"env": "prod"},
+      "expected_answer_contains": ["1000 req/s"],
+      "forbidden_stale_contains": ["250 req/s"]
+    }
+  ]
+}

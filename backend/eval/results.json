@@ -1,0 +1,113 @@
+{
+  "suite_name": "MeshBench-36 + SpectoCloud InfraOps (18 Events)",
+  "timestamp": "2026-12-07T17:34:05.133452Z",
+  "total_cases": 54,
+  "metrics": [
+    {
+      "key": "current_acc",
+      "label": "Current-State QA Accuracy",
+      "naive_rag": 50.0,
+      "memorymesh": 100.0,
+      "unit": "%"
+    },
+    {
+      "key": "time_travel",
+      "label": "Time-Travel (as_of) Accuracy",
+      "naive_rag": 57.1,
+      "memorymesh": 100.0,
+      "unit": "%"
+    },
+    {
+      "key": "stale_hallucination",
+      "label": "Stale-Fact Hallucination Rate (\u2193 better)",
+      "naive_rag": 96.6,
+      "memorymesh": 0.0,
+      "unit": "%",
+      "lower_is_better": true
+    },
+    {
+      "key": "contradiction_f1",
+      "label": "Contradiction / Revision Macro-F1",
+      "naive_rag": 0.0,
+      "memorymesh": 100.0,
+      "unit": "F1"
+    },
+    {
+      "key": "rumor_rejection",
+      "label": "Low-Trust Rumor Rejection",
+      "naive_rag": 0.0,
+      "memorymesh": 100.0,
+      "unit": "%"
+    },
+    {
+      "key": "context_coexist",
+      "label": "Context-Coexistence Precision",
+      "naive_rag": 0.0,
+      "memorymesh": 100.0,
+      "unit": "%"
+    },
+    {
+      "key": "cascade_recall",
+      "label": "Dependency Cascade Recall",
+      "naive_rag": 0.0,
+      "memorymesh": 100.0,
+      "unit": "%"
+    },
+    {
+      "key": "token_savings",
+      "label": "Conflict-Check Token Savings vs LLM-Only",
+      "naive_rag": 0.0,
+      "memorymesh": 75.8,
+      "unit": "%"
+    }
+  ],
+  "category_breakdown": [
+    {
+      "category": "Temporal Supersession",
+      "naive_rag": 0.0,
+      "memorymesh": 100.0
+    },
+    {
+      "category": "Time-Travel (as_of)",
+      "naive_rag": 66.7,
+      "memorymesh": 100.0
+    },
+    {
+      "category": "Low-Trust Rumor Rejection",
+      "naive_rag": 0.0,
+      "memorymesh": 100.0
+    },
+    {
+      "category": "Context-Scoped Coexistence",
+      "naive_rag": 0.0,
+      "memorymesh": 100.0
+    },
+    {
+      "category": "Equal-Trust Conflict Detection",
+      "naive_rag": 0.0,
+      "memorymesh": 100.0
+    },
+    {
+      "category": "Multi-Hop Cascade & Backfill",
+      "naive_rag": 0.0,
+      "memorymesh": 100.0
+    }
+  ],
+  "spectocloud_storyline": {
+    "total_events": 18,
+    "expected_action_matches": 18,
+    "action_accuracy_pct": 100.0
+  },
+  "runtime_telemetry": {
+    "nli_pairs_evaluated": 155,
+    "llm_conflict_tokens_saved": 54250,
+    "token_savings_pct": 75.8,
+    "nli_p50_ms": 36.46,
+    "nli_p95_ms": 103.81,
+    "retrieval_p50_ms": 9.88,
+    "retrieval_p95_ms": 12.18,
+    "rss_mb": 1077.2,
+    "mps_mb": 831.79,
+    "device": "mps"
+  }
+}

@@ -1,0 +1,33 @@
+# Python / Backend
+backend/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Environment & OS / Editor artifacts
+.env
+.env.*
+!.env.example
+.DS_Store
+~$*
+
+# SQLite WAL/SHM runtime files
+backend/data/*.db-wal
+backend/data/*.db-shm
+
+# Private / personal files (NEVER commit)
+SpectoV Hackathon Confirmation.pdf
+
+# Large media / demo video build artifacts
+deliverables/*.mp4
+deliverables/*.aiff
+deliverables/*.wav
+deliverables/_demo_build/
+deliverables/demo_build/
+deliverables/tmp/
