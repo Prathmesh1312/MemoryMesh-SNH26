@@ -545,20 +545,16 @@ def capture_live_ui() -> None:
         page.wait_for_timeout(800)
 
         click_tab("RAG vs Mesh")
-        # Click Quick Query chip for Current State + Rumor Resistance
         chip = page.locator("button").filter(has_text="Current State").first
         if chip.count() > 0:
             chip.click()
-            page.wait_for_timeout(300)
+            page.wait_for_timeout(400)
         run_btn = page.locator("button").filter(has_text="Run Comparison").first
         if run_btn.count() > 0:
             run_btn.click()
-            # Wait for comparison results to appear (up to 15s)
-            try:
-                page.wait_for_selector("text=Filtered Out", timeout=15000)
-            except Exception:
-                page.wait_for_timeout(4000)
-            page.wait_for_timeout(1200)
+        # Wait for comparison results (chip click may auto-start Running...)
+        page.wait_for_selector("button:has-text('Running...')", state="detached", timeout=60000)
+        page.wait_for_timeout(1200)
         page.screenshot(path=str(SHOTS_DIR / "01_arena_current.png"))
 
         # ------------------------------------------------------------------
@@ -569,7 +565,6 @@ def capture_live_ui() -> None:
         page.wait_for_timeout(800)
         page.screenshot(path=str(SHOTS_DIR / "02_overview_top.png"))
 
-        # Scroll down inside main scrollable area to show architecture & capabilities
         page.evaluate("""() => {
             const scrollers = Array.from(document.querySelectorAll('main, div')).filter(
                 el => el.scrollHeight > el.clientHeight + 100 && getComputedStyle(el).overflowY !== 'visible'
@@ -587,22 +582,22 @@ def capture_live_ui() -> None:
         _api_post("/api/demo/reset")
         for pid in ["1", "2", "3"]:
             _api_post(f"/api/demo/preset/{pid}")
-        click_tab("Memory Graph")
         page.reload(wait_until="networkidle")
         click_tab("Memory Graph")
         page.wait_for_timeout(800)
 
-        # Click P4 button in Ingestion Console so SSE/Pipeline Trace populates visibly!
         p4_btn = page.locator("button").filter(has_text="P4").first
         p4_btn.click()
-        page.wait_for_timeout(2200)
+        page.wait_for_selector("button:has-text('P4'):not([disabled])", timeout=30000)
+        page.wait_for_timeout(1200)
         fit_graph()
         page.screenshot(path=str(SHOTS_DIR / "03_graph_p4_cascade.png"))
 
         print("  [capture] Shot 03b: Memory Graph P5 Rumor Quarantine")
         p5_btn = page.locator("button").filter(has_text="P5").first
         p5_btn.click()
-        page.wait_for_timeout(2200)
+        page.wait_for_selector("button:has-text('P5'):not([disabled])", timeout=30000)
+        page.wait_for_timeout(1200)
         fit_graph()
         page.screenshot(path=str(SHOTS_DIR / "03_graph_p5_quarantine.png"))
 
@@ -610,23 +605,22 @@ def capture_live_ui() -> None:
         # 4. HITL CONFLICT RESOLUTION: Open Audit Drawer on CONFLICTED edge -> Accept B
         # ------------------------------------------------------------------
         print("  [capture] Shot 04a: Audit Drawer open on CONFLICTED edge")
-        conflict_el = page.locator("text=CONFLICTED").first
-        if conflict_el.count() > 0:
-            conflict_el.click(force=True)
-            page.wait_for_timeout(1000)
-        else:
-            # Fallback: click any edge label mentioning 1200 or 800
-            edge_el = page.locator("text=rate_limit").first
-            if edge_el.count() > 0:
-                edge_el.click(force=True)
-                page.wait_for_timeout(1000)
+        conflict_edge = page.locator(".react-flow__edgelabel-renderer").locator("text=1200 req/s").first
+        if conflict_edge.count() == 0:
+            conflict_edge = page.locator("text=rate_limit: 1200").first
+        conflict_edge.click(force=True)
+        try:
+            page.wait_for_selector("button:has-text('Accept Claim B')", timeout=12000)
+        except Exception:
+            page.wait_for_timeout(1500)
+        page.wait_for_timeout(800)
         page.screenshot(path=str(SHOTS_DIR / "04_audit_conflict_open.png"))
 
         print("  [capture] Shot 04b: Resolve Conflict live (Accept Claim B)")
         accept_b = page.locator("button").filter(has_text="Accept Claim B").first
         if accept_b.count() > 0:
             accept_b.click()
-            page.wait_for_timeout(1500)
+            page.wait_for_timeout(2000)
         fit_graph()
         page.screenshot(path=str(SHOTS_DIR / "04_audit_conflict_resolved.png"))
 
@@ -646,8 +640,8 @@ def capture_live_ui() -> None:
         p6_btn = page.locator("button").filter(has_text="P6").first
         if p6_btn.count() > 0:
             p6_btn.click()
-            page.wait_for_timeout(2000)
-        # Scrub range slider to ~55% (Nov 10)
+            page.wait_for_selector("button:has-text('P6'):not([disabled])", timeout=30000)
+            page.wait_for_timeout(1200)
         slider = page.locator("input[type='range']").first
         if slider.count() > 0:
             max_val = int(slider.get_attribute("max") or "10")
@@ -672,11 +666,12 @@ def capture_live_ui() -> None:
         tt_chip = page.locator("button").filter(has_text="Time-Travel").first
         if tt_chip.count() > 0:
             tt_chip.click()
-            page.wait_for_timeout(300)
+            page.wait_for_timeout(400)
         run_btn = page.locator("button").filter(has_text="Run Comparison").first
         if run_btn.count() > 0:
             run_btn.click()
-            page.wait_for_timeout(4500)
+        page.wait_for_selector("button:has-text('Running...')", state="detached", timeout=60000)
+        page.wait_for_timeout(1200)
         page.screenshot(path=str(SHOTS_DIR / "05_arena_timetravel.png"))
 
         # ------------------------------------------------------------------
@@ -707,7 +702,8 @@ def capture_live_ui() -> None:
         gh_btn = page.locator("button").filter(has_text="GitHub Deploy").first
         if gh_btn.count() > 0:
             gh_btn.click()
-            page.wait_for_timeout(1800)
+            page.wait_for_selector("button:has-text('GitHub Deploy'):not([disabled])", timeout=30000)
+            page.wait_for_timeout(1200)
         fit_graph()
         page.screenshot(path=str(SHOTS_DIR / "06_webhooks_export.png"))
 
